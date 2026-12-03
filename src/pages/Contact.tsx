@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
 import { submitInquiry } from '../services/inquiries'
@@ -9,12 +10,25 @@ const topics = ['Software', 'Website', 'Web application', 'AI', 'IoT or automati
 const bizOptions = [
   { t: 'Partnerships', d: 'Work with us on something bigger than one project.', topic: 'Partnership' },
   { t: 'Product collaboration', d: 'Smart Rentals, AKAN or a product idea of your own.', topic: 'Product collaboration' },
+  { t: 'Smart Rentals', d: 'Ask about the Smart Rentals concept; it is not live yet.', topic: 'Smart Rentals' },
+  { t: 'AKAN', d: 'Ask about the AKAN concept; it is not live yet.', topic: 'AKAN' },
+  { t: 'Wi-Fi billing', d: 'Ask about Inventral Tech’s in-house Wi-Fi billing system.', topic: 'Wi-Fi billing' },
+  { t: 'POS system', d: 'Ask about Inventral Tech’s in-house point-of-sale system.', topic: 'POS system' },
   { t: 'General and press', d: 'Questions, introductions and anything else.', topic: 'General' },
 ]
 const empty: Inquiry = { kind: 'project', name: '', organisation: '', email: '', topic: '', message: '' }
+const productTopics: Record<string, string> = {
+  'smart-rentals': 'Smart Rentals',
+  akan: 'AKAN',
+  'wifi-billing': 'Wi-Fi billing',
+  pos: 'POS system',
+}
 
 export default function Contact() {
-  const [data, setData] = useState<Inquiry>(empty)
+  const [searchParams] = useSearchParams()
+  const productTopic = productTopics[searchParams.get('product') ?? ''] ?? ''
+  const initialData: Inquiry = { ...empty, kind: productTopic ? 'business' : 'project', topic: productTopic }
+  const [data, setData] = useState<Inquiry>(initialData)
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
   const [errors, setErrors] = useState<string[]>([])
   const [submitError, setSubmitError] = useState('')
@@ -41,7 +55,7 @@ export default function Contact() {
     }
   }
 
-  const reset = () => { setData(empty); setState('idle'); setErrors([]) }
+  const reset = () => { setData(initialData); setState('idle'); setErrors([]) }
   const err = (cond: boolean) => (errors.length && cond ? true : undefined)
 
   return (
