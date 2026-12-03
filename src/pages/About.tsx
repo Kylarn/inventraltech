@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
-import Logo from '../components/Logo'
 import { process, values } from '../data/content'
 
 export default function About() {
@@ -59,10 +58,10 @@ export default function About() {
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Glass className="mark">
-          <Logo size={220} animate />
+          <img src="/inventral-logo-1200.png" width={360} height={240} alt="Inventral Tech logo with the tagline Innovating Africa's Digital Future." className="logo-lockup" />
           <div>
-            <h2>One company, many things moving around it.</h2>
-            <p>Our mark is a central node with a single point in orbit. It stands for the way solutions, products and research all circle the same core: building technology that is useful.</p>
+            <h2>A name and ambition in one identity.</h2>
+            <p>This proposed logo brings Inventral Tech together with its ambition to innovate Africa's digital future. It anchors our client work, products and research under one identity.</p>
           </div>
         </Glass>
       </section>

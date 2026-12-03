@@ -67,6 +67,7 @@
 @media (max-width: 800px) { .cta-band { grid-template-columns: 1fr; } .cta-band .row { justify-content: flex-start; } }
 .footer__top { padding-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 36px; }
 .footer__tag { font: 500 clamp(1.2rem, 2vw, 1.6rem)/1.25 var(--display); letter-spacing: -0.02em; margin-top: 18px; max-width: 18ch; }
+.footer__logo { display: block; width: clamp(160px, 17vw, 220px); height: auto; }
 .footer__col h4 { font: 600 0.95rem var(--body); letter-spacing: 0; color: var(--text); margin-bottom: 14px; }
 .footer__col a { display: block; padding: 5px 0; text-decoration: none; color: var(--muted); font-size: 0.98rem; transition: color 0.2s; }
 .footer__col a:hover { color: #fff; }

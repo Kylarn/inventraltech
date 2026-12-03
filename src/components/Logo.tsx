@@ -1,4 +1,4 @@
-/** A central node with one point in orbit. */
+/** Existing compact UI mark: a central node with one point in orbit. */
 export default function Logo({ size = 30, animate = false }: { size?: number; animate?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden focusable="false">

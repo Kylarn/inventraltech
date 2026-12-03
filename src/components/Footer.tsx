@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom'
-import Logo from './Logo'
 import Button from './Button'
 import Glass from './Glass'
 
@@ -23,8 +22,7 @@ export default function Footer() {
       )}
       <div className="wrap footer__top">
         <div className="footer__brand">
-          <Link to="/" className="brand" aria-label="Inventral Tech, home"><Logo /><span>Inventral Tech</span></Link>
-          <p className="footer__tag metal">Innovating Africa's Digital Future.</p>
+          <Link to="/" className="brand" aria-label="Inventral Tech, home"><img src="/inventral-logo-1200.png" className="footer__logo" alt="" width={220} height={147} /></Link>
         </div>
         <nav className="footer__col" aria-label="Company">
           <h4>Company</h4>
