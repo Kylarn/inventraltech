@@ -1,5 +1,6 @@
 import express from 'express'
 import helmet from 'helmet'
+import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +9,7 @@ import inquiriesRouter from './routes/inquiries'
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const app = express()
+const httpServer = createServer(app)
 
 app.disable('x-powered-by')
 app.set('trust proxy', 1)
@@ -43,7 +45,10 @@ async function start() {
     const { createServer: createViteServer } = await import('vite')
     const vite = await createViteServer({
       configFile: path.join(projectRoot, 'vite.config.ts'),
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer, clientPort: 443 },
+      },
       appType: 'custom',
     })
     app.use(vite.middlewares)
@@ -67,7 +72,7 @@ async function start() {
   })
 
   const port = Number(process.env.PORT ?? 3000)
-  app.listen(port, '0.0.0.0', () => console.log(`Inventral Tech listening on port ${port}`))
+  httpServer.listen(port, '0.0.0.0', () => console.log(`Inventral Tech listening on port ${port}`))
 }
 
 start().catch((error) => {
