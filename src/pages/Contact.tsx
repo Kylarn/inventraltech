@@ -62,7 +62,7 @@ export default function Contact() {
     <>
       <section className="phead wrap">
         <h1 className="metal">Tell us what you want to build.</h1>
-        <p className="lede">Use the inquiry form below to send a project, partnership or general question. Public email, telephone and office details have not been supplied yet.</p>
+        <p className="lede">Use the inquiry form below for a project, partnership or general question. You can also reach us by email, call or WhatsApp.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
@@ -81,9 +81,9 @@ export default function Contact() {
             <div>
               <h3 style={{ marginBottom: 16 }}>Contact details</h3>
               <ul className="reach">
-                <li><span>Email</span><span>[Email address to be added]</span></li>
-                <li><span>Telephone</span><span>[Phone number to be added]</span></li>
-                <li><span>Office</span><span>[Location to be added]</span></li>
+                <li><span>Email</span><a className="link" href="mailto:inventraltech@gmail.com">inventraltech@gmail.com</a></li>
+                <li><span>Calls / WhatsApp</span><span><a className="link" href="tel:+254754787040">0754787040</a> · <a className="link" href="https://wa.me/254754787040" target="_blank" rel="noopener noreferrer">WhatsApp</a></span></li>
+                <li><span>Office</span><span>Nairobi, Kenya</span></li>
               </ul>
             </div>
           </aside>
@@ -91,7 +91,7 @@ export default function Contact() {
           {state === 'done' ? (
             <Glass spot={false} className="done" id="inquiry-form" role="status">
               <h2 className="metal">Thank you for getting in touch.</h2>
-              <p>Your inquiry has been received and saved securely. The contact details on this page are still being completed.</p>
+              <p>Your inquiry has been received and saved securely.</p>
               <Button onClick={reset} variant="ghost">Start another</Button>
             </Glass>
           ) : (
@@ -123,7 +123,7 @@ export default function Contact() {
                 )}
                 <div className="form__foot">
                   <Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : business ? 'Send business inquiry' : 'Send project inquiry'}</Button>
-                  <small>Submitting stores your message in Inventral Tech's site database for review. Public email and telephone details are not available yet.</small>
+                  <small>Submitting stores your message in Inventral Tech's site database for review. You can also email inventraltech@gmail.com or call/WhatsApp 0754787040.</small>
                 </div>
               </form>
             </Glass>
