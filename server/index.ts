@@ -11,7 +11,12 @@ const app = express()
 
 app.disable('x-powered-by')
 app.set('trust proxy', 1)
-app.use(helmet({ crossOriginEmbedderPolicy: false }))
+app.use(helmet({
+  crossOriginEmbedderPolicy: false,
+  // Vite's HTML transform injects the React Fast Refresh preamble inline in development.
+  // Helmet's default CSP blocks that script, so keep CSP enabled for production only.
+  contentSecurityPolicy: process.env.NODE_ENV === 'production' ? undefined : false,
+}))
 app.use(express.json({ limit: '20kb' }))
 app.use('/api/inquiries', inquiriesRouter)
 
