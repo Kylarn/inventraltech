@@ -36,6 +36,12 @@ export default function Footer() {
           <h4>Products</h4>
           <Link to="/smart-rentals">Smart Rentals</Link><Link to="/akan">AKAN</Link>
         </nav>
+        <nav className="footer__col" aria-label="Social media">
+          <h4>Follow us</h4>
+          <a href="https://www.tiktok.com/@inventraltech" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.linkedin.com/company/inventraltech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.facebook.com/inventraltech" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </nav>
       </div>
       <p className="footer__big" aria-hidden>INVENTRAL</p>
       <div className="wrap footer__base">
