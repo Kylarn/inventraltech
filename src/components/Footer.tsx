@@ -41,6 +41,7 @@ export default function Footer() {
           <a href="https://www.tiktok.com/@inventraltech" target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href="https://www.linkedin.com/company/inventraltech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://www.facebook.com/inventraltech" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://wa.me/254754787040" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
         </nav>
       </div>
       <p className="footer__big" aria-hidden>INVENTRAL</p>
