@@ -6,7 +6,7 @@ import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { artById } from '../components/Art'
-import { AkanApp, HmgSite, SmartRentalsApp } from '../components/Mockups'
+import { HmgSite, SmartRentalsApp } from '../components/Mockups'
 import { process, services, team } from '../data/content'
 
 function Capabilities() {
@@ -31,27 +31,17 @@ function Capabilities() {
 }
 
 function Showcase() {
-  const [tab, setTab] = useState<'rent' | 'akan'>('rent')
-  const rent = tab === 'rent'
   return (
-    <div style={{ ['--acc' as string]: rent ? '#34d3a9' : '#f5b544' }}>
-      <div className="psw__tabs" role="tablist" aria-label="Products">
-        <button role="tab" aria-selected={rent} onClick={() => setTab('rent')}>Smart Rentals</button>
-        <button role="tab" aria-selected={!rent} onClick={() => setTab('akan')}>AKAN</button>
-      </div>
+    <div style={{ ['--acc' as string]: '#34d3a9' }}>
       <div className="psw">
         <div className="psw__text">
-          <h3 style={{ fontSize: 'clamp(1.8rem,3vw,2.6rem)' }}>{rent ? 'Property and rental management' : 'Opportunities for writers'}</h3>
-          <p>{rent
-            ? 'A platform designed to simplify property operations, tenant management, rent tracking and administration.'
-            : 'A writing opportunities and competitions platform connecting writers with funded writing tasks, competitions and freelance client work.'}</p>
-          <ul>
-            {(rent ? ['Property operations', 'Tenant management', 'Rent tracking', 'Administration'] : ['Funded writing tasks', 'Writing competitions', 'Freelance client work']).map((f) => <li key={f}>{f}</li>)}
-          </ul>
-          <div className="row"><Button to={rent ? '/smart-rentals' : '/akan'}>{rent ? 'Explore Smart Rentals' : 'Explore AKAN'}</Button></div>
+          <h3 style={{ fontSize: 'clamp(1.8rem,3vw,2.6rem)' }}>Property and rental management</h3>
+          <p>A platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
+          <ul><li>Property operations</li><li>Tenant management</li><li>Rent tracking</li><li>Administration</li></ul>
+          <div className="row"><Button to="/smart-rentals">Explore Smart Rentals</Button></div>
         </div>
-        <div className="pp-stage" style={{ ['--accglow' as string]: rent ? 'rgb(52 211 169 / 0.28)' : 'rgb(245 181 68 / 0.24)' }}>
-          {rent ? <SmartRentalsApp /> : <AkanApp />}
+        <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(52 211 169 / 0.28)' }}>
+          <SmartRentalsApp />
         </div>
       </div>
     </div>
@@ -121,7 +111,7 @@ export default function Home() {
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Reveal className="section-head section-head--split">
           <h2 className="metal">Products we build and own.</h2>
-          <p>The tabs preview Smart Rentals and AKAN concepts with sample data. Our in-house portfolio also includes a Wi-Fi billing system and a POS; feature and availability details are being confirmed.</p>
+          <p>Smart Rentals is a concept shown with sample data. Our in-house portfolio also includes Wi-Fi billing and POS systems; feature and availability details are being confirmed.</p>
         </Reveal>
         <Showcase />
         <div className="row" style={{ marginTop: 30 }}><Button to="/products" variant="ghost">View all products</Button></div>

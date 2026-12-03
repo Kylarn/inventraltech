@@ -34,7 +34,7 @@ export default function Footer() {
         </nav>
         <nav className="footer__col" aria-label="Products">
           <h4>Products</h4>
-          <Link to="/smart-rentals">Smart Rentals</Link><Link to="/akan">AKAN</Link>
+          <Link to="/smart-rentals">Smart Rentals</Link>
         </nav>
         <nav className="footer__col" aria-label="Social media">
           <h4>Follow us</h4>

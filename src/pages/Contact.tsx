@@ -9,9 +9,8 @@ import type { Inquiry } from '../services/inquiries'
 const topics = ['Software', 'Website', 'Web application', 'AI', 'IoT or automation', 'Digital solutions', 'Research', 'Something else']
 const bizOptions = [
   { t: 'Partnerships', d: 'Work with us on something bigger than one project.', topic: 'Partnership' },
-  { t: 'Product collaboration', d: 'Smart Rentals, AKAN or a product idea of your own.', topic: 'Product collaboration' },
+  { t: 'Product collaboration', d: 'Smart Rentals or a product idea of your own.', topic: 'Product collaboration' },
   { t: 'Smart Rentals', d: 'Ask about the Smart Rentals concept; it is not live yet.', topic: 'Smart Rentals' },
-  { t: 'AKAN', d: 'Ask about the AKAN concept; it is not live yet.', topic: 'AKAN' },
   { t: 'Wi-Fi billing', d: 'Ask about Inventral Tech’s in-house Wi-Fi billing system.', topic: 'Wi-Fi billing' },
   { t: 'POS system', d: 'Ask about Inventral Tech’s in-house point-of-sale system.', topic: 'POS system' },
   { t: 'General and press', d: 'Questions, introductions and anything else.', topic: 'General' },
@@ -19,7 +18,6 @@ const bizOptions = [
 const empty: Inquiry = { kind: 'project', name: '', organisation: '', email: '', topic: '', message: '' }
 const productTopics: Record<string, string> = {
   'smart-rentals': 'Smart Rentals',
-  akan: 'AKAN',
   'wifi-billing': 'Wi-Fi billing',
   pos: 'POS system',
 }

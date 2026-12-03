@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
-import { AkanApp, SmartRentalsApp } from '../components/Mockups'
+import { SmartRentalsApp } from '../components/Mockups'
 
 export default function Products() {
   return (
     <>
       <section className="phead wrap">
         <h1 className="metal">Products we conceive, build and own.</h1>
-        <p className="lede">Our portfolio includes product concepts and in-house business systems. Smart Rentals and AKAN are concepts with sample data; the Wi-Fi billing and POS systems are ours, with their feature and availability details still being confirmed.</p>
+        <p className="lede">Our portfolio includes a product concept and in-house business systems. Smart Rentals is a concept with sample data; the Wi-Fi billing and POS systems are ours, with their feature and availability details still being confirmed.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
@@ -23,16 +23,6 @@ export default function Products() {
           <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(52 211 169 / 0.28)' }}><SmartRentalsApp /></div>
         </div>
 
-        <div className="showrow showrow--flip" style={{ ['--acc' as string]: '#f5b544' }}>
-          <div className="showrow__text">
-            <span className="pill"><i />Product concept · not live</span>
-            <h2 className="metal">AKAN</h2>
-            <p>A writing opportunities and competitions platform connecting writers with funded writing tasks, writing competitions and freelance client work.</p>
-            <ul><li>Funded writing tasks</li><li>Writing competitions</li><li>Freelance client work</li></ul>
-            <div className="row"><Button to="/akan">Explore AKAN</Button><Button to="/contact?product=akan" variant="ghost">Discuss the concept</Button></div>
-          </div>
-          <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(245 181 68 / 0.24)' }}><AkanApp /></div>
-        </div>
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
