@@ -121,9 +121,10 @@ export default function Home() {
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Reveal className="section-head section-head--split">
           <h2 className="metal">Products we build and own.</h2>
-          <p>Interface concepts with sample data. Click through them to get a feel for what each product is designed to do.</p>
+          <p>The tabs preview Smart Rentals and AKAN concepts with sample data. Our in-house portfolio also includes a Wi-Fi billing system and a POS; feature and availability details are being confirmed.</p>
         </Reveal>
         <Showcase />
+        <div className="row" style={{ marginTop: 30 }}><Button to="/products" variant="ghost">View all products</Button></div>
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>

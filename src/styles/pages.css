@@ -64,11 +64,12 @@
 @media (max-width: 1000px) { .caps-grid { grid-template-columns: 1fr 1fr; } .cap--3, .cap--2 { grid-column: span 1; } .cap--wide { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .caps-grid { grid-template-columns: 1fr; } .cap--wide, .cap--3, .cap--2 { grid-column: auto; grid-template-columns: 1fr; } .cap { min-height: 0; } }
 .systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.systems--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .system { padding: 28px; display: grid; gap: 12px; align-content: start; text-decoration: none; transition: transform 0.4s var(--ease), border-color 0.3s; }
 .system:hover { transform: translateY(-4px); border-color: var(--line2); }
 .system p { color: var(--muted); font-size: 0.98rem; }
 .system .pill { justify-self: start; }
-@media (max-width: 860px) { .systems { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .systems, .systems--two { grid-template-columns: 1fr; } }
 
 /* Projects */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }

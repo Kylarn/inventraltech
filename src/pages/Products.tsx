@@ -8,7 +8,7 @@ export default function Products() {
     <>
       <section className="phead wrap">
         <h1 className="metal">Products we conceive, build and own.</h1>
-        <p className="lede">Two products, each started from a real problem. The interfaces below are concepts with sample data. Live demos will be linked here when they are ready.</p>
+        <p className="lede">Our portfolio includes product concepts and in-house business systems. Smart Rentals and AKAN are concepts with sample data; the Wi-Fi billing and POS systems are ours, with their feature and availability details still being confirmed.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
@@ -32,6 +32,27 @@ export default function Products() {
             <div className="row"><Button to="/akan">Explore AKAN</Button><Button to="/contact" variant="ghost">Request a walkthrough</Button></div>
           </div>
           <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(245 181 68 / 0.24)' }}><AkanApp /></div>
+        </div>
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <div className="section-head section-head--split">
+          <h2 className="metal">In-house business systems.</h2>
+          <p>These systems are part of Inventral Tech's product portfolio. We are filling in the product names, feature lists and current availability before making more detailed claims.</p>
+        </div>
+        <div className="systems systems--two">
+          <Glass spot={false} className="system">
+            <span className="pill"><i />In-house product · details to confirm</span>
+            <h3>Wi-Fi Billing System</h3>
+            <p>Inventral Tech's own system for Wi-Fi billing. Product features, integrations and access or deployment options are still to be documented.</p>
+            <Button to="/contact" variant="ghost">Ask about Wi-Fi billing</Button>
+          </Glass>
+          <Glass spot={false} className="system">
+            <span className="pill"><i />In-house product · details to confirm</span>
+            <h3>Point-of-Sale (POS)</h3>
+            <p>Inventral Tech's own point-of-sale system. Its feature set, supported business types and access or deployment options are still to be documented.</p>
+            <Button to="/contact" variant="ghost">Ask about the POS system</Button>
+          </Glass>
         </div>
       </section>
 
