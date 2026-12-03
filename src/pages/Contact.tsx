@@ -48,7 +48,7 @@ export default function Contact() {
     <>
       <section className="phead wrap">
         <h1 className="metal">Tell us what you want to build.</h1>
-        <p className="lede">Whether it is a project, a partnership or just a question, start here. We will reply with questions, not a sales pitch.</p>
+        <p className="lede">Use the inquiry form below to send a project, partnership or general question. Public email, telephone and office details have not been supplied yet.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
@@ -109,7 +109,7 @@ export default function Contact() {
                 )}
                 <div className="form__foot">
                   <Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : business ? 'Send business inquiry' : 'Send project inquiry'}</Button>
-                  <small>Your message is securely stored for follow-up. No contact information is shared with third parties.</small>
+                  <small>Submitting stores your message in Inventral Tech's site database for review. Public email and telephone details are not available yet.</small>
                 </div>
               </form>
             </Glass>

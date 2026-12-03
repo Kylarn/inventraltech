@@ -14,7 +14,7 @@ export default function Products() {
       <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
         <div className="showrow" style={{ ['--acc' as string]: '#34d3a9' }}>
           <div className="showrow__text">
-            <span className="pill"><i />Inventral product</span>
+            <span className="pill"><i />Product concept · not live</span>
             <h2 className="metal">Smart Rentals</h2>
             <p>A property and rental management platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
             <ul><li>Property operations</li><li>Tenant management</li><li>Rent tracking</li><li>Administration</li></ul>
@@ -25,7 +25,7 @@ export default function Products() {
 
         <div className="showrow showrow--flip" style={{ ['--acc' as string]: '#f5b544' }}>
           <div className="showrow__text">
-            <span className="pill"><i />Inventral product</span>
+            <span className="pill"><i />Product concept · not live</span>
             <h2 className="metal">AKAN</h2>
             <p>A writing opportunities and competitions platform connecting writers with funded writing tasks, writing competitions and freelance client work.</p>
             <ul><li>Funded writing tasks</li><li>Writing competitions</li><li>Freelance client work</li></ul>

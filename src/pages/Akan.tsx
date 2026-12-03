@@ -20,7 +20,7 @@ export default function Akan() {
     <div className="pp-akan">
       <section className="phead wrap pp-hero">
         <div>
-          <span className="pill pp-badge"><i />An Inventral Tech product</span>
+          <span className="pill pp-badge"><i />Inventral product concept · not live</span>
           <h1 className="metal">Your next piece could find a competition.</h1>
           <p className="lede">AKAN is a writing opportunities and competitions platform connecting writers with funded writing tasks, writing competitions and freelance client work.</p>
           <div className="row"><Button to="/contact">Request a walkthrough</Button><Button to="/products" variant="ghost">All products</Button></div>

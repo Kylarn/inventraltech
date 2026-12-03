@@ -15,7 +15,7 @@ export default function SmartRentals() {
     <div className="pp-rent">
       <section className="phead wrap pp-hero">
         <div>
-          <span className="pill pp-badge"><i />An Inventral Tech product</span>
+          <span className="pill pp-badge"><i />Inventral product concept · not live</span>
           <h1 className="metal">Every unit, every month, in view.</h1>
           <p className="lede">Smart Rentals is a property and rental management platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
           <div className="row"><Button to="/contact">Request a walkthrough</Button><Button to="/products" variant="ghost">All products</Button></div>
