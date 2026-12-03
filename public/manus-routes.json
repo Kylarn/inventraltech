@@ -1,0 +1,44 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Inventral Tech"
+    },
+    {
+      "path": "/solutions",
+      "title": "Solutions"
+    },
+    {
+      "path": "/products",
+      "title": "Products"
+    },
+    {
+      "path": "/smart-rentals",
+      "title": "Smart Rentals"
+    },
+    {
+      "path": "/akan",
+      "title": "AKAN"
+    },
+    {
+      "path": "/projects",
+      "title": "Projects"
+    },
+    {
+      "path": "/about",
+      "title": "About"
+    },
+    {
+      "path": "/team",
+      "title": "Team"
+    },
+    {
+      "path": "/research",
+      "title": "Research & Innovation"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact"
+    }
+  ]
+}

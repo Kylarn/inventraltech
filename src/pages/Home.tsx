@@ -1,0 +1,169 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import NetworkField from '../components/NetworkField'
+import CoreScene from '../components/CoreScene'
+import Glass from '../components/Glass'
+import Reveal from '../components/Reveal'
+import Button from '../components/Button'
+import { artById } from '../components/Art'
+import { AkanApp, HmgSite, SmartRentalsApp } from '../components/Mockups'
+import { process, services, team } from '../data/content'
+
+function Capabilities() {
+  const [i, setI] = useState(0)
+  const s = services[i]
+  const Art = artById[s.id]
+  return (
+    <div className="caps">
+      <div className="caps__list" role="tablist" aria-label="Areas of expertise">
+        {services.map((x, n) => (
+          <button key={x.id} role="tab" id={`cap-${x.id}`} aria-selected={i === n} aria-controls="cap-panel" onClick={() => setI(n)}>{x.name}</button>
+        ))}
+      </div>
+      <Glass className="caps__panel" id="cap-panel" role="tabpanel" aria-labelledby={`cap-${s.id}`}>
+        <Art />
+        <h3>{s.line}</h3>
+        <p>{s.body}</p>
+        <ul className="tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+      </Glass>
+    </div>
+  )
+}
+
+function Showcase() {
+  const [tab, setTab] = useState<'rent' | 'akan'>('rent')
+  const rent = tab === 'rent'
+  return (
+    <div style={{ ['--acc' as string]: rent ? '#34d3a9' : '#f5b544' }}>
+      <div className="psw__tabs" role="tablist" aria-label="Products">
+        <button role="tab" aria-selected={rent} onClick={() => setTab('rent')}>Smart Rentals</button>
+        <button role="tab" aria-selected={!rent} onClick={() => setTab('akan')}>AKAN</button>
+      </div>
+      <div className="psw">
+        <div className="psw__text">
+          <h3 style={{ fontSize: 'clamp(1.8rem,3vw,2.6rem)' }}>{rent ? 'Property and rental management' : 'Opportunities for writers'}</h3>
+          <p>{rent
+            ? 'A platform designed to simplify property operations, tenant management, rent tracking and administration.'
+            : 'A writing opportunities and competitions platform connecting writers with funded writing tasks, competitions and freelance client work.'}</p>
+          <ul>
+            {(rent ? ['Property operations', 'Tenant management', 'Rent tracking', 'Administration'] : ['Funded writing tasks', 'Writing competitions', 'Freelance client work']).map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <div className="row"><Button to={rent ? '/smart-rentals' : '/akan'}>{rent ? 'Explore Smart Rentals' : 'Explore AKAN'}</Button></div>
+        </div>
+        <div className="pp-stage" style={{ ['--accglow' as string]: rent ? 'rgb(52 211 169 / 0.28)' : 'rgb(245 181 68 / 0.24)' }}>
+          {rent ? <SmartRentalsApp /> : <AkanApp />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero__net"><NetworkField /></div>
+        <div className="wrap hero__grid">
+          <div>
+            <Reveal><span className="pill" style={{ marginBottom: 28 }}><i />Innovating Africa's Digital Future</span></Reveal>
+            <h1 className="metal">Engineering Tomorrow. Today.</h1>
+            <p className="hero__intro">Inventral Tech designs software for clients and builds digital products of its own. From platforms to connected devices, we turn real problems into working technology.</p>
+            <div className="row hero__cta">
+              <Button to="/contact">Start a project</Button>
+              <Button to="/products" variant="ghost">Explore our products</Button>
+            </div>
+            <div className="hero__pillars">
+              <span><i />Solutions for clients</span>
+              <span><i />Products we own</span>
+              <span><i />Research into what is next</span>
+            </div>
+          </div>
+          <CoreScene />
+        </div>
+      </section>
+
+      <section className="section wrap">
+        <Reveal className="section-head">
+          <h2 className="metal">Not an agency. A technology company with two sides.</h2>
+          <p>We build for clients, and we build for ourselves. Each side sharpens the other.</p>
+        </Reveal>
+        <div className="sides">
+          <Glass className="side">
+            <div>
+              <h3>Technology Solutions</h3>
+              <p>We design and develop software, websites, digital platforms and intelligent technology for clients.</p>
+            </div>
+            <div className="side__art side__art--code" aria-hidden>
+              <i className="hi" style={{ width: '72%' }} /><i style={{ width: '90%' }} /><i style={{ width: '54%' }} /><i className="hi" style={{ width: '38%' }} />
+            </div>
+            <div className="row"><Button to="/solutions" variant="ghost">See solutions</Button></div>
+          </Glass>
+          <Glass className="side">
+            <div>
+              <h3>Technology Products</h3>
+              <p>We conceptualise, develop and own digital products that address real-world problems.</p>
+            </div>
+            <div className="side__art side__art--tiles" aria-hidden><span /><span /><span /></div>
+            <div className="row"><Button to="/products" variant="ghost">See products</Button></div>
+          </Glass>
+        </div>
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Reveal className="section-head section-head--split">
+          <h2 className="metal">Seven areas of expertise, one way of working.</h2>
+          <p>Most projects draw on more than one. Pick an area to see what it covers.</p>
+        </Reveal>
+        <Capabilities />
+        <div className="row" style={{ marginTop: 36 }}><Link className="link" to="/solutions">All solutions in detail</Link></div>
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Reveal className="section-head section-head--split">
+          <h2 className="metal">Products we build and own.</h2>
+          <p>Interface concepts with sample data. Click through them to get a feel for what each product is designed to do.</p>
+        </Reveal>
+        <Showcase />
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Glass className="teaser">
+          <div className="teaser__text">
+            <span className="pill"><i />Client project</span>
+            <h2>HMG Realty</h2>
+            <p>A real estate platform developed by Inventral Tech for its client, HMG Realty. This is client work, separate from the products we own.</p>
+            <Button to="/projects" variant="ghost">View the project</Button>
+          </div>
+          <HmgSite />
+        </Glass>
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Reveal className="section-head section-head--split">
+          <h2 className="metal">How an idea becomes something you can use.</h2>
+          <p>A plain process, with working pieces you can review along the way.</p>
+        </Reveal>
+        <ol className="steps">
+          {process.map((p) => (
+            <li className="step" key={p.name}><h3>{p.name}</h3><p>{p.body}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Glass className="teaser" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <div className="teaser__text">
+            <h2>The people behind it.</h2>
+            <p>Inventral Tech is founded and led by Iarn Etyang, with a founding team shaping both the solutions and the products.</p>
+            <Button to="/team" variant="ghost">Meet the team</Button>
+          </div>
+          <div className="faces" aria-hidden style={{ justifySelf: 'end', paddingLeft: 14 }}>
+            {team.map((p, n) => (
+              <div key={n} className="portrait portrait--sm"><span>{p.placeholder ? '+' : p.name.split(' ').map((w) => w[0]).join('')}</span></div>
+            ))}
+          </div>
+        </Glass>
+      </section>
+    </>
+  )
+}
