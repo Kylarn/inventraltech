@@ -3,7 +3,6 @@ import helmet from 'helmet'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createServer as createViteServer } from 'vite'
 import { migrateDatabase, pool } from './db'
 import inquiriesRouter from './routes/inquiries'
 
@@ -36,6 +35,7 @@ async function start() {
       res.sendFile(path.join(dist, 'index.html'))
     })
   } else {
+    const { createServer: createViteServer } = await import('vite')
     const vite = await createViteServer({
       configFile: path.join(projectRoot, 'vite.config.ts'),
       server: { middlewareMode: true },
